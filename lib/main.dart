@@ -6,7 +6,7 @@ void main() {
   runApp(const DevSheetApp());
 }
 
-// ২. মূল অ্যাপ কাঠামো (Core App Structure) - MaterialApp সেটআপ
+// ২. মূল অ্যাপ কাঠামো (Core App Structure)
 class DevSheetApp extends StatelessWidget {
   const DevSheetApp({super.key});
 
@@ -25,7 +25,6 @@ class DevSheetApp extends StatelessWidget {
   }
 }
 
-// মূল পেজ কন্ট্রোলার (Grid View ও Chapter Quiz সুইচ করার জন্য)
 class MainTabController extends StatefulWidget {
   const MainTabController({super.key});
 
@@ -174,14 +173,17 @@ class DevSheetGridViewScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Expanded(
-                          // ৫. মিডিয়া ও কন্টেন্ট হ্যান্ডলিং - Image.network
+                          // ৫. মিডিয়া ও কন্টেন্ট হ্যান্ডলিং - Image.network (Fix: removed invalid const)
                           child: Image.network(
                             module['imageUrl']!,
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) =>
-                                const Container(
+                                Container(
                                   color: Colors.grey,
-                                  child: Icon(Icons.broken_image, size: 50),
+                                  child: const Icon(
+                                    Icons.broken_image,
+                                    size: 50,
+                                  ),
                                 ),
                           ),
                         ),
@@ -308,7 +310,8 @@ class _ChapterQuizScreenState extends State<ChapterQuizScreen> {
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF1E293B),
-                              padding: const EdgeInsets.vertical(14),
+                              // Fix: Used correct EdgeInsets.symmetric
+                              padding: const EdgeInsets.symmetric(vertical: 14),
                             ),
                             onPressed: () => _answerQuestion(entry.key),
                             child: Text(
