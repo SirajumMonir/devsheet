@@ -16,3 +16,4 @@ DevSheet is a cross-platform Flutter application that serves as a quick referenc
 Run index.html or main.py
 Project Version: Main Branch Standard
 Project Version: UI Feature Branch Special
+## Conflict Demo Section
