@@ -12,5 +12,3 @@ DevSheet is a cross-platform Flutter application that serves as a quick referenc
 2. Run `flutter run -d chrome` (or use physical device via USB).
 
 ## Feature: Git Docs Included
-
-## Feature: Git Docs Included
